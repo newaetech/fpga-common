@@ -54,6 +54,17 @@ module cdc_pulse #(
          end
    end
 
+`ifdef __ICARUS__
+   wire warning = (src_pulse && busy);
+   reg warning_displayed = 1'b0;
+   always @(posedge src_clk) begin
+       if (warning && !warning_displayed) begin
+           warning_displayed <= 1'b1;
+           $display("%t WARNING: src_pulse while busy will be ignored! (%m)", $time);
+       end
+   end
+`endif
+
    assign busy = src_req | src_ack;
 
    always @(posedge dst_clk) begin
