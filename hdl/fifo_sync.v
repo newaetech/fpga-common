@@ -162,9 +162,12 @@ module fifo_sync #(
                 end
                 `ifdef __ICARUS__
                     wire warning = (wen && mem_rd && (mem_raddr == waddr));
+                    reg warning_displayed = 1'b0;
                     always @(posedge clk) begin
-                        if (warning)
+                        if (warning && !warning_displayed) begin
+                            warning_displayed <= 1'b1;
                             $display("%t WARNING: reading and writing same BRAM address simultaneously; probably won't work as expected! (%m)", $time);
+                        end
                     end
                 `endif
             end // bram_memout_inst
