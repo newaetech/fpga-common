@@ -129,8 +129,10 @@ module fifo_async #(
     // fifomem module in original code:
     generate
         if (pBRAM || pDISTRIBUTED) begin : xilinx_inst
+            // verilator lint_off UNUSEDPARAM
             localparam pMEMORY_PRIMITIVE = (pBRAM)? "block" : "distributed";
             localparam pREAD_LATENCY = (pBRAM)? 1 : 0;
+            // verilator lint_on UNUSEDPARAM
 
             wire [pDATA_WIDTH-1:0] memout;
             wire [pADDR_WIDTH-1:0] mem_raddr;
@@ -222,6 +224,9 @@ module fifo_async #(
                     .wea                                (wen)       // WRITE_DATA_WIDTH_A-bit input: Write enable vector for port A input data port dina. 1 bit wide when word-wide writes are used. In byte-wide write configurations, each bit controls the writing one byte of dina to address addra. For example, to synchronously write only bits [15-8] of dina when WRITE_DATA_WIDTH_A is 32, wea would be 4'b0010.
                 );
             end // xpm_inst
+            else begin: no_xpm_inst
+                assign memout = 0;
+            end
             `endif // LINT
         end // xilinx_inst
 

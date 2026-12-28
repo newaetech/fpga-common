@@ -46,7 +46,6 @@
 
 module uart_rx(
     input wire          clk,
-    input wire          reset_n,
 
     input wire [15:0]   bit_rate,
     input wire [3:0]    data_bits,
